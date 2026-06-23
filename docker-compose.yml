@@ -1,0 +1,13 @@
+services:
+  trade:
+    image: trade:0.0.1
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-sonnet-4-6}
+      DEFAULT_UNIVERSE: ${DEFAULT_UNIVERSE:-sp500}
+    volumes:
+      - ./:/usr/local/src
+    working_dir: /usr/local/src
+    stdin_open: true
+    tty: true
+    command: python -m trade_agent.cli
